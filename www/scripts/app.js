@@ -4,7 +4,7 @@ import { startLevel } from "./game.js";
 import { TOTAL_LEVELS, LEVELS } from "./levels.js";
 import { LINES } from "./lines.js";
 import { getProgress, setProgress } from "./storage.js";
-import { renderKalash, animateKalashTo, toDevNum } from "./kalash.js";
+import { renderMala, animateMalaTo, toDevNum } from "./mala.js";
 import * as sfx from "./sfx.js";
 import { bumpPlayCount } from "./counter.js";
 
@@ -18,7 +18,7 @@ async function boot() {
   sfx.setMuted(!!progress.muted);
 
   $("btn-start").addEventListener("click", onStart);
-  $("btn-home").addEventListener("click", () => { renderIntroKalash(); setScreen("intro"); });
+  $("btn-home").addEventListener("click", () => { renderIntroMala(); setScreen("intro"); });
   $("btn-levels").addEventListener("click", showLevelSelect);
   $("btn-levels-back").addEventListener("click", () => setScreen("intro"));
   $("btn-next").addEventListener("click", onNext);
@@ -26,7 +26,7 @@ async function boot() {
   $("btn-mute").addEventListener("click", toggleMute);
   updateMuteButton();
 
-  renderIntroKalash();
+  renderIntroMala();
   setScreen("intro");
   hideNativeSplash();
   showPlayCount();
@@ -60,9 +60,9 @@ function devFillSlots(k) {
   }
 }
 
-function renderIntroKalash() {
+function renderIntroMala() {
   const completedCount = (progress.completed || []).length;
-  renderKalash($("intro-kalash"), { completed: completedCount, total: TOTAL_LEVELS });
+  renderMala($("intro-mala"), { completed: completedCount, total: TOTAL_LEVELS });
 
   const startBtn = $("btn-start");
   if (progress.masteredOnce) startBtn.textContent = "फिर खेलें"; // play again
@@ -122,18 +122,18 @@ async function onLevelComplete(levelIndex) {
   const completedAfter = progress.completed.length;
 
   if (isFinal) {
-    renderKalash($("final-kalash"), { completed: TOTAL_LEVELS - 1, total: TOTAL_LEVELS });
+    renderMala($("final-mala"), { completed: TOTAL_LEVELS - 1, total: TOTAL_LEVELS });
     fillFinalMantra();
     setScreen("final");
-    setTimeout(() => animateKalashTo($("final-kalash"), TOTAL_LEVELS - 1, TOTAL_LEVELS), 300);
+    setTimeout(() => animateMalaTo($("final-mala"), TOTAL_LEVELS - 1, TOTAL_LEVELS), 300);
     sfx.chime();
     setTimeout(() => sfx.bell(), 700);
   } else {
     $("win-subtitle").textContent =
       `स्तर ${toDevNum(levelIndex + 1)} सम्पूर्ण`;
-    renderKalash($("win-kalash"), { completed: completedBefore, total: TOTAL_LEVELS });
+    renderMala($("win-mala"), { completed: completedBefore, total: TOTAL_LEVELS });
     setScreen("win");
-    setTimeout(() => animateKalashTo($("win-kalash"), completedBefore, completedAfter), 250);
+    setTimeout(() => animateMalaTo($("win-mala"), completedBefore, completedAfter), 250);
     sfx.chime();
   }
 }

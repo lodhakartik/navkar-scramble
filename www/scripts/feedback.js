@@ -1,4 +1,4 @@
-// Haptics + visual feedback helpers (no confetti — celebration is the filling kalash).
+// Haptics + visual feedback helpers (no confetti — celebration is the filling mala).
 
 function getHaptics() {
   return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;

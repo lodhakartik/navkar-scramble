@@ -12,7 +12,7 @@ import {
   popTile, shakeTile,
 } from "./feedback.js";
 import * as sfx from "./sfx.js";
-import { toDevNum } from "./kalash.js";
+import { toDevNum } from "./mala.js";
 
 let currentLevelIndex = 0;
 let onLevelComplete = null;
