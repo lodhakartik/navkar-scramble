@@ -1,0 +1,350 @@
+html, body { height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----- screen toggle ----- */
+.screen { display: none; }
+body[data-screen="intro"]  #screen-intro,
+body[data-screen="puzzle"] #screen-puzzle,
+body[data-screen="win"]    #screen-win,
+body[data-screen="final"]  #screen-final,
+body[data-screen="levels"] #screen-levels {
+  display: flex;
+}
+.screen {
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  position: relative;
+}
+
+/* ----- intro ----- */
+#screen-intro { align-items: center; justify-content: center; text-align: center; gap: 14px; }
+.intro-content {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  width: 100%;
+}
+.intro-title {
+  display: flex; flex-direction: column; align-items: center;
+  color: var(--maroon);
+  line-height: 1.1;
+}
+.intro-title .om {
+  font-size: 64px;
+  color: var(--maroon-soft);
+  text-shadow: 0 2px 0 rgba(255,255,255,0.4);
+  margin-bottom: 2px;
+}
+.intro-title .title-main {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.intro-subtitle {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 320px;
+}
+.play-count {
+  display: inline-block;
+  align-self: center;
+  padding: 6px 16px;
+  font-size: 15px;
+  color: var(--gold-deep);
+  background: rgba(255, 248, 225, 0.7);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  min-width: 130px;
+  text-align: center;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-press);
+}
+
+/* ----- puzzle header ----- */
+#screen-puzzle { padding-top: max(env(safe-area-inset-top), 8px); }
+.puzzle-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0 10px;
+  border-bottom: 2px solid var(--gold);
+  margin-bottom: 8px;
+  position: relative;
+  gap: 8px;
+}
+.puzzle-header::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -5px;
+  height: 1px; background: var(--gold-deep); opacity: 0.5;
+}
+.header-titles { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.level-label {
+  font-size: 22px; font-weight: 600;
+  color: var(--maroon);
+  letter-spacing: 0.02em;
+}
+.level-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* ----- slots ----- */
+/* Slots wrap horizontally so akshars read L→R like a written line.
+   The container sizes to its content — no min-height — so on tall desktops
+   the pool sits right under the slots instead of being pushed to the bottom. */
+.slots {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 14px 8px;
+  justify-content: center;
+  align-content: flex-start;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 22px,
+      rgba(43,24,16,0.04) 22px 23px
+    ),
+    var(--parchment-bg);
+  border: 1.5px dashed var(--parchment-edge);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  flex: 0 0 auto;
+}
+.slot {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 54px;
+  min-width: 54px;
+  padding: 4px;
+  background: var(--slot-empty);
+  border: 1.5px dashed var(--slot-border);
+  border-radius: var(--radius);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 120ms ease;
+}
+/* Word-pass slots are wider because tokens are full words. */
+body[data-pass="word"] .slot { min-width: 110px; padding: 6px 10px; }
+body[data-pass="word"] .slot.filled { padding: 0; }
+body[data-pass="akshar"] .slot { min-width: 56px; }
+
+.slot.filled { border-style: solid; background: transparent; padding: 0; }
+.slot.correct-flash { background: var(--slot-correct); border-color: #5BBF8C; }
+.slot.drag-over {
+  background: rgba(184, 134, 11, 0.20);
+  border-color: var(--maroon-soft);
+  border-style: solid;
+  transform: scale(1.05);
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.35);
+}
+.slot-number {
+  font-size: 16px;
+  color: var(--gold-deep);
+  opacity: 0.7;
+}
+.slot.filled .slot-number { display: none; }
+
+/* ----- pool / tray ----- */
+/* Pool sits directly under the slots and sizes to its content. The
+   remaining vertical space (on desktops) goes below it. */
+.pool {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 12px 8px;
+  justify-content: center;
+  border-top: 2px dashed var(--gold);
+  border-bottom: 2px dashed var(--gold);
+  flex: 0 0 auto;
+  background:
+    linear-gradient(180deg, rgba(217, 194, 140, 0.0) 0%, rgba(217, 194, 140, 0.35) 100%);
+}
+.pool:empty { padding: 0; border-top-color: transparent; border-bottom-color: transparent; }
+.puzzle-hint {
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 8px 4px 0;
+  opacity: 0.75;
+}
+
+/* ----- tile (ink stamp on parchment) ----- */
+.tile {
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  min-height: 50px;
+  min-width: 50px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--gold-deep);
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.5) 0%, transparent 60%),
+    linear-gradient(180deg, #F8EDC8, #E8D29A);
+  color: var(--ink);
+  box-shadow: var(--shadow-ink), inset 0 0 0 1px rgba(255,255,255,0.30);
+  touch-action: none;
+  cursor: grab;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+  flex: 0 0 auto;
+  max-width: 100%;
+  position: relative;
+  /* tiny rotation jitter set inline via nth-child gives ink-stamp character */
+}
+.tile:nth-child(3n+1) { transform: rotate(-1.2deg); }
+.tile:nth-child(3n+2) { transform: rotate(0.8deg); }
+.tile:nth-child(3n+3) { transform: rotate(-0.4deg); }
+.tile.placed { transform: rotate(0); }
+
+.tile-devanagari {
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+body[data-pass="word"] .tile-devanagari { font-size: 26px; padding: 0 4px; }
+body[data-pass="akshar"] .tile-devanagari { font-size: 26px; }
+
+.slot.filled .tile {
+  width: 100%; height: 100%;
+  border-color: var(--maroon);
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.4) 0%, transparent 60%),
+    linear-gradient(180deg, #F4E5C2, #D9C28C);
+}
+
+.tile.dragging {
+  cursor: grabbing;
+  pointer-events: none;
+  opacity: 0.95;
+  box-shadow: 0 14px 28px rgba(43,24,16,0.40);
+  z-index: 10;
+  transition: none;
+}
+.tile.placed {
+  cursor: default;
+  box-shadow: var(--shadow-press), inset 0 0 0 1px rgba(255,255,255,0.20);
+}
+.tile.selected {
+  border-color: var(--maroon);
+  box-shadow:
+    0 0 0 3px rgba(107, 31, 31, 0.30),
+    var(--shadow-ink),
+    inset 0 0 0 1px rgba(255,255,255,0.30);
+  animation: selected-pulse 1.4s ease-in-out infinite;
+}
+.tile.pop { animation: pop 250ms ease; }
+.tile.shake { animation: shake 360ms ease; }
+
+@keyframes selected-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(107, 31, 31, 0.30), var(--shadow-ink), inset 0 0 0 1px rgba(255,255,255,0.30); }
+  50%      { box-shadow: 0 0 0 6px rgba(184, 134, 11, 0.35), var(--shadow-ink), inset 0 0 0 1px rgba(255,255,255,0.30); }
+}
+
+/* Empty slots glow when a tile is selected to invite tap-to-place. */
+body:has(.tile.selected) .slot:not(.filled) {
+  border-style: solid;
+  border-color: var(--maroon-soft);
+  background: rgba(184, 134, 11, 0.12);
+  animation: slot-invite 1.4s ease-in-out infinite;
+}
+@keyframes slot-invite {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 134, 11, 0); }
+  50%      { box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.25); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.10); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* ----- win / final ----- */
+#screen-win, #screen-final {
+  align-items: center; justify-content: center; text-align: center;
+  gap: 14px;
+}
+.win-content {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  width: 100%;
+}
+.win-title {
+  font-size: 40px; font-weight: 600;
+  color: var(--maroon);
+}
+.win-subtitle {
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+
+/* ----- scroll widget ----- */
+.scroll-host {
+  width: min(320px, 86vw);
+  margin: 0 auto;
+}
+.scroll-host-large { width: min(440px, 92vw); }
+.scroll-widget { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.scroll-widget svg {
+  width: 100%; height: auto; display: block;
+  filter: drop-shadow(0 4px 6px rgba(43,24,16,0.25));
+}
+.scroll-cover {
+  transition: x 700ms cubic-bezier(0.4, 0, 0.2, 1), width 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.scroll-widget .right-roller {
+  transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.scroll-text path { transition: opacity 700ms ease 200ms; }
+.scroll-caption {
+  font-family: "Tiro Devanagari Sanskrit", "Noto Sans Devanagari", serif;
+  font-size: 18px;
+  color: var(--gold-deep);
+  margin-top: 6px;
+}
+
+/* ----- final mantra (full text reveal) ----- */
+.final-mantra {
+  display: flex; flex-direction: column; gap: 4px;
+  margin-top: 6px;
+  text-align: center;
+}
+.mantra-line {
+  font-size: 22px;
+  color: var(--ink);
+  opacity: 0;
+  animation: line-fade-in 600ms ease forwards;
+  animation-delay: calc(400ms + var(--i, 0) * 220ms);
+}
+@keyframes line-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- level select ----- */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px 0;
+}
+.level-card {
+  background: var(--parchment-bg);
+  border: 1.5px solid var(--gold-deep);
+  border-radius: var(--radius);
+  padding: 12px 6px;
+  min-height: 76px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px;
+  color: var(--maroon);
+  box-shadow: var(--shadow-press);
+}
+.level-card-num { font-size: 24px; font-weight: 600; }
+.level-card-meta { font-size: 11px; color: var(--ink-soft); }
+.level-card.pass-akshar { background: linear-gradient(180deg, #EBD49E, #D9C28C); }
+.level-card.locked { opacity: 0.4; }
+.level-card.completed { background: #DCEDC8; border-color: #5BBF8C; color: #2D5A38; }

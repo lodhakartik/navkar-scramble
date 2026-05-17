@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#F4E5C2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>नवकार पहेली</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Yatra+One&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="styles/reset.css" />
+  <link rel="stylesheet" href="styles/theme.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+</head>
+<body data-screen="intro">
+
+  <!-- ============ INTRO ============ -->
+  <section id="screen-intro" class="screen">
+    <div class="intro-content">
+      <h1 class="intro-title devanagari">
+        <span class="om">ॐ</span>
+        <span class="title-main">नवकार पहेली</span>
+      </h1>
+      <div id="intro-scroll" class="scroll-host"></div>
+      <span class="play-count devanagari" id="play-count" aria-live="polite">🌸 …</span>
+      <p class="intro-subtitle devanagari">अक्षरों को क्रम में लगाइए</p>
+      <button id="btn-start" class="big-button devanagari">आरम्भ</button>
+      <button id="btn-levels" class="link-button devanagari">सभी स्तर</button>
+    </div>
+  </section>
+
+  <!-- ============ PUZZLE ============ -->
+  <section id="screen-puzzle" class="screen">
+    <header class="puzzle-header">
+      <button id="btn-home" class="icon-button" aria-label="Home">⌂</button>
+      <div class="header-titles">
+        <h2 id="level-label" class="level-label devanagari">स्तर १ / १८</h2>
+        <span id="level-sub" class="level-sub devanagari"></span>
+      </div>
+      <button id="btn-mute" class="icon-button" aria-label="Mute">🔔</button>
+    </header>
+    <div class="slots" id="slots"></div>
+    <div class="pool" id="pool"></div>
+    <p class="puzzle-hint devanagari">अक्षर को खींचें या पहले अक्षर फिर खाली स्थान पर स्पर्श करें</p>
+  </section>
+
+  <!-- ============ WIN ============ -->
+  <section id="screen-win" class="screen">
+    <div class="win-content">
+      <h2 class="win-title devanagari">साधु!</h2>
+      <div id="win-scroll" class="scroll-host"></div>
+      <p class="win-subtitle devanagari" id="win-subtitle">स्तर १ सम्पूर्ण</p>
+      <button id="btn-next" class="big-button devanagari">अगला स्तर</button>
+    </div>
+  </section>
+
+  <!-- ============ FINAL WIN ============ -->
+  <section id="screen-final" class="screen">
+    <div class="win-content">
+      <h2 class="win-title devanagari">सम्पूर्ण नवकार!</h2>
+      <div id="final-scroll" class="scroll-host scroll-host-large"></div>
+      <div id="final-mantra" class="final-mantra devanagari"></div>
+      <button id="btn-replay" class="big-button devanagari">फिर खेलें</button>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL SELECT ============ -->
+  <section id="screen-levels" class="screen">
+    <header class="puzzle-header">
+      <button id="btn-levels-back" class="icon-button" aria-label="Back">◀</button>
+      <h2 class="level-label devanagari">स्तर चुनें</h2>
+      <span class="icon-button" aria-hidden="true"></span>
+    </header>
+    <div class="level-grid" id="level-grid"></div>
+  </section>
+
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

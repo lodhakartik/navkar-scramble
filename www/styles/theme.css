@@ -1,0 +1,115 @@
+:root {
+  --parchment-bg:   #F4E5C2;
+  --parchment-dark: #D9C28C;
+  --parchment-edge: #C9AE6E;
+  --ink:            #2B1810;
+  --ink-soft:       #5C3A1F;
+  --maroon:         #6B1F1F;
+  --maroon-soft:    #8E2D2D;
+  --gold:           #B8860B;
+  --gold-deep:      #6B5208;
+  --buzz:           #8B2C2C;
+  --leaf-shadow:    rgba(43, 24, 16, 0.18);
+
+  --slot-empty:     rgba(43, 24, 16, 0.06);
+  --slot-border:    var(--gold-deep);
+  --slot-correct:   #C9E4CA;
+
+  --shadow-ink:     0 2px 0 rgba(43,24,16,0.10), 0 6px 16px rgba(43,24,16,0.12);
+  --shadow-press:   0 1px 0 rgba(43,24,16,0.10), 0 3px 6px rgba(43,24,16,0.08);
+  --radius:         10px;
+}
+
+body {
+  font-family: "Noto Sans Devanagari", "Tiro Devanagari Sanskrit", system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.35;
+
+  /* Aged parchment / palm-leaf background */
+  background-color: var(--parchment-bg);
+  background-image:
+    radial-gradient(ellipse at top, rgba(255,247,220,0.6) 0%, rgba(201,174,110,0.20) 75%),
+    radial-gradient(ellipse at bottom, rgba(201,174,110,0.25) 0%, transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.40 0 0 0 0 0.18 0 0 0 0.10 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+  background-blend-mode: multiply;
+}
+
+.devanagari {
+  font-family: "Tiro Devanagari Sanskrit", "Noto Sans Devanagari", "Sanskrit Text", "Devanagari Sangam MN", "Nirmala UI", "Mangal", serif;
+  font-weight: 400;
+}
+
+/* Decorative ink corner motifs on every screen — palm-leaf manuscript edge */
+.screen::before, .screen::after {
+  content: "";
+  position: absolute;
+  width: 64px; height: 64px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.screen::before {
+  top: max(env(safe-area-inset-top), 6px);
+  left: 6px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='none' stroke='%236B5208' stroke-width='1.2'><path d='M4 4 L36 4 M4 4 L4 36'/><path d='M8 8 Q20 12 26 20 Q20 26 12 24 Q8 20 8 8 Z' fill='%23B8860B' fill-opacity='0.25'/><circle cx='11' cy='11' r='2' fill='%236B1F1F'/></g></svg>");
+}
+.screen::after {
+  top: max(env(safe-area-inset-top), 6px);
+  right: 6px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='none' stroke='%236B5208' stroke-width='1.2'><path d='M60 4 L28 4 M60 4 L60 36'/><path d='M56 8 Q44 12 38 20 Q44 26 52 24 Q56 20 56 8 Z' fill='%23B8860B' fill-opacity='0.25'/><circle cx='53' cy='11' r='2' fill='%236B1F1F'/></g></svg>");
+}
+
+/* ----- buttons ----- */
+.big-button {
+  background: linear-gradient(180deg, var(--maroon-soft), var(--maroon));
+  color: #F8EDC8;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 32px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: var(--shadow-ink), inset 0 1px 0 rgba(255,255,255,0.18);
+  min-height: 56px;
+  min-width: 180px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.big-button:active {
+  transform: translateY(2px);
+  box-shadow: var(--shadow-press);
+}
+
+.link-button {
+  background: transparent;
+  color: var(--maroon);
+  font-size: 18px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border: 1.5px dashed var(--gold);
+  border-radius: 999px;
+}
+.link-button:active { background: rgba(107, 31, 31, 0.06); }
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border-radius: 10px;
+  color: var(--maroon);
+  background: transparent;
+}
+.icon-button:active { background: rgba(107, 31, 31, 0.10); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
