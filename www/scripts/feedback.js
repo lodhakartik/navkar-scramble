@@ -1,4 +1,4 @@
-// Haptics + visual feedback helpers (no confetti — replaced by parchment unfurl).
+// Haptics + visual feedback helpers (no confetti — celebration is the filling kalash).
 
 function getHaptics() {
   return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
