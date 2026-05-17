@@ -13,7 +13,7 @@ const NS = "http://www.w3.org/2000/svg";
 const VB_W = 240;
 const VB_H = 240;
 const CX = 120;
-const CY = 110;
+const CY = 130;        // shifted down a touch so the top-mounted meru + crown fit
 const RADIUS = 78;     // distance from center to each bead's center
 const BEAD_R = 10;     // bead radius
 
@@ -59,40 +59,35 @@ export function renderMala(host, { completed = 0, total = 18 } = {}) {
     svg.appendChild(bead);
   }
 
-  // Guru bead — the larger bead at the bottom where the loop joins.
-  const guru = document.createElementNS(NS, "circle");
-  guru.setAttribute("cx", String(CX));
-  guru.setAttribute("cy", String(CY + RADIUS + 16));
-  guru.setAttribute("r", "11");
-  guru.setAttribute("fill", "#6B1F1F");
-  guru.setAttribute("stroke", "#3A1410");
-  guru.setAttribute("stroke-width", "1.2");
-  guru.classList.add("mala-guru");
-  svg.appendChild(guru);
+  // Meru / sumeru — the larger anchor bead at the top of the mala
+  // where the loop is tied. By tradition you never count past it.
+  const meruY = CY - RADIUS - 22;
+  const meru = document.createElementNS(NS, "circle");
+  meru.setAttribute("cx", String(CX));
+  meru.setAttribute("cy", String(meruY));
+  meru.setAttribute("r", "12");
+  meru.setAttribute("fill", "#6B1F1F");
+  meru.setAttribute("stroke", "#3A1410");
+  meru.setAttribute("stroke-width", "1.2");
+  meru.classList.add("mala-meru");
+  svg.appendChild(meru);
 
-  // A small tassel hanging from the guru bead.
-  const tassel = document.createElementNS(NS, "g");
-  tassel.classList.add("mala-tassel");
-  const top = document.createElementNS(NS, "path");
-  top.setAttribute("d",
-    `M ${CX - 6} ${CY + RADIUS + 24} L ${CX + 6} ${CY + RADIUS + 24} L ${CX} ${CY + RADIUS + 32} Z`);
-  top.setAttribute("fill", "#B8860B");
-  top.setAttribute("stroke", "#6B5208");
-  top.setAttribute("stroke-width", "0.8");
-  tassel.appendChild(top);
-  // dangling threads
-  for (let i = -3; i <= 3; i++) {
-    const t = document.createElementNS(NS, "line");
-    t.setAttribute("x1", String(CX));
-    t.setAttribute("y1", String(CY + RADIUS + 32));
-    t.setAttribute("x2", String(CX + i * 2.2));
-    t.setAttribute("y2", String(CY + RADIUS + 46));
-    t.setAttribute("stroke", "#6B1F1F");
-    t.setAttribute("stroke-width", "1.2");
-    t.setAttribute("stroke-linecap", "round");
-    tassel.appendChild(t);
+  // Small śikhā (flame / topknot) above the meru — a traditional
+  // crown above the sumeru bead. Three short golden rays.
+  const crown = document.createElementNS(NS, "g");
+  crown.classList.add("mala-crown");
+  for (const dx of [-4, 0, 4]) {
+    const ray = document.createElementNS(NS, "line");
+    ray.setAttribute("x1", String(CX + dx * 0.4));
+    ray.setAttribute("y1", String(meruY - 12));
+    ray.setAttribute("x2", String(CX + dx));
+    ray.setAttribute("y2", String(meruY - 22));
+    ray.setAttribute("stroke", "#B8860B");
+    ray.setAttribute("stroke-width", "1.5");
+    ray.setAttribute("stroke-linecap", "round");
+    crown.appendChild(ray);
   }
-  svg.appendChild(tassel);
+  svg.appendChild(crown);
 
   wrap.appendChild(svg);
 
